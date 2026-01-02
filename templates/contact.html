@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block pagecontent %}
+
+<div class="page-heading header-text">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1>{{subtitle}}</h1>
+        <span>Let’s connect and explore solutions tailored for you</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Content -->
+<div class="container py-5 mt-4">
+  <div class="row gy-5">
+    
+    <!-- Left Column: Company Contact Info -->
+    <div class="col-lg-5">
+      <div class="bg-dark text-white p-4 rounded shadow">
+        <h4 class="mb-3">📍 Our Office</h4>
+        <p class="text-white"><strong>Capital Holdings</strong><br>
+        address: 84 Willian Druge Blvd <br>
+         Postal:0012 East highway<br>
+        </p>
+
+        <h5 class="mt-4">📞 Call Us</h5>
+        <p class="text-white">Customer Care: <a href="tel:8000" class="text-warning">8000</a></p>
+
+        <h5 class="mt-4">📧 Email</h5>
+        <p class="text-white"><a href="mailto:support@us.com" class="text-warning">support@us.com</a></p>
+
+        <h5 class="mt-4">🕘 Office Hours</h5>
+        <p class="text-white">Mon - Fri: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 1:00 PM</p>
+       
+      </div>
+    </div>
+
+    <!-- Right Column: Replaced Content -->
+    <div class="col-lg-7">
+      <div class="bg-light p-4 rounded shadow text-center">
+        <h2 class="text-dark mb-4">Want to Reach Out?</h2>
+		<h5 class="bg-dark">💬 Let’s Talk</h5>
+        <p class="lead text-muted">We're ready to assist you with investment advice, smart services, or digital asset support. Our team will respond promptly to your inquiry.</p>
+        <img src="{% static 'assets/images/contact-us.jpg' %}" alt="Contact Us" class="img-fluid mt-4" style="max-width: 300px;">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

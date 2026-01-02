@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block pagecontent %}
+
+
+  <div class="container mt-5">
+    <h2>Update Shipment Status for {{ shipment.tracking_number }}</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Update Status</button>
+    </form>
+
+    <a href="{% url 'tracker:track_shipment' %}" class="btn btn-secondary mt-3">Back to Track Shipment</a>
+  </div>
+{% endblock %}
+
+

@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% load static %} {% block pagecontent %}
+<div class="container">
+  <h2>Create Shipment</h2>
+  <form method="POST">
+    {% csrf_token %} {{ form.as_p }}
+    <!-- Renders Django form fields -->
+    <button type="submit" class="btn btn-primary">
+      Generate Tracking Number
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+

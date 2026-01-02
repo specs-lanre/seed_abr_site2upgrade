@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block pagecontent %}
+
+<div class="page-heading header-text" style="background-image: url('{% static 'assets/images/1.jpg' %}');
+ background-size: cover; background-position: center; padding: 60px 0;">
+  <div class="container mt-5 text-white">
+    <h2>Track Shipment</h2>
+
+    <form method="POST" class="mb-4">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Track</button>
+    </form>
+
+   {% if result %}
+  <h4>Tracking Number: {{ result.tracking_number }}</h4>
+  <p class="text-white">Recipient: {{ result.recipient_name }}</p>
+  <p class="text-white">Country of Origin: {{ result.country_of_origin }}</p>
+  <p class="text-white">Destination: {{ result.destination }}</p>
+  <p class="text-white">Delivery Date: {{ result.delivery_date }}</p>
+  <p class="text-white">Status: <strong>{{ result.status }}</strong></p>
+
+{% elif form.is_bound %}
+  <p class="text-white">No shipment found with that tracking number.</p>
+{% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
